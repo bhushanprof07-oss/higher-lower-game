@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Higher or Lower</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Screen 1: welcome -->
+  <main id="welcome" class="screen">
+    <h1>HIGHER OR LOWER</h1>
+    <p class="quote">“Every wrong guess brings you closer to the right one.”</p>
+    <h2>Select a number range</h2>
+    <div class="cards">
+      <!-- data-game is the game's index in the C arrays -->
+      <button class="card" data-game="0" disabled>1–100</button>
+      <button class="card" data-game="1" disabled>1–1000</button>
+      <button class="card" data-game="2" disabled>1000–2000</button>
+      <button class="card" data-game="3" disabled>1–3000</button>
+    </div>
+    <p id="loadStatus">Loading game…</p>
+  </main>
+
+  <!-- Screen 2: game -->
+  <main id="game" class="screen" hidden>
+    <h2 id="rangeTitle"></h2>
+    <form id="guessForm" autocomplete="off">
+      <input id="guessInput" type="text" inputmode="numeric" placeholder="YOUR GUESS" aria-label="Your guess">
+      <button type="submit">Submit Guess</button>
+    </form>
+    <p id="feedback" aria-live="polite"></p>
+    <p id="error" role="alert"></p>
+    <p>Guesses: <strong id="counter">0</strong></p>
+    <button class="link menuButton">Main menu</button>
+  </main>
+
+  <!-- Screen 3: win -->
+  <main id="win" class="screen" hidden>
+    <h1>PERFECT GUESS!</h1>
+    <p>Congratulations, you found the secret number.</p>
+    <p>Total guesses: <strong id="total"></strong></p>
+    <button id="playAgain">PLAY AGAIN</button>
+    <button class="link menuButton">Main menu</button>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
