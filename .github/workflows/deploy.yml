@@ -1,0 +1,30 @@
+name: Build and deploy game
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install compiler
+        run: sudo apt-get update && sudo apt-get install -y clang lld
+      - name: Compile C to WebAssembly
+        run: clang --target=wasm32 -O2 -nostdlib -Wl,--no-entry -o game.wasm game.c
+      - name: Collect website files
+        run: mkdir site && cp index.html style.css game.js game.wasm site/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v5
